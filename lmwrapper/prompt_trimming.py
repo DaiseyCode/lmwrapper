@@ -82,14 +82,10 @@ class GenericTokenTrimmer(PromptTrimmer):
 
         tokenized = self.tokenizer.tokenize(text)
 
-        offset = None
-
         if self.start_from_left_side:
-            offset = self.token_limit
+            tokenized = tokenized[: self.token_limit]
         elif len(tokenized) > self.token_limit:
-            offset = -self.token_limit
-
-        tokenized = tokenized[:offset]
+            tokenized = tokenized[len(tokenized) - self.token_limit :]
 
         return "".join(tokenized)
 
